@@ -1,0 +1,152 @@
+docPath: src\\main\\java\\com\\cse3063\\grp14\\sample.txt
+intentStrategy: rule
+queryStrategy: heuristic
+retrievalStrategy: keyword
+rerankingStrategy: simple
+answerStrategy: template
+chunkSize: 200
+chunkOverlap: 50
+
+intentRules:
+  REGISTRATION:
+    - kayıt
+    - kayıt ol
+    - kayıt yenileme
+    - kayıt işlemi
+    - ders seçimi
+    - başvuru
+    - kesin kayıt
+    - enstitüye başvuru
+    - lisansüstü başvuru
+    - tezli yüksek lisans başvuru
+    - tezsiz yüksek lisans başvuru
+    - doktora başvurusu
+    - yüksek lisans başvurusu
+    - kabul şartları
+    - kontenjan
+    - başvuru belgeleri
+    - kayıt tarihi
+  STAFF_LOOKUP:
+    - danışman
+    - hoca
+    - advisor
+    - office
+    - ofis
+    - öğretim görevlisi
+    - rektör
+    - müdür
+    - bakan
+    - tez danışmanı
+    - enstitü kurulu
+    - rektör
+    - rektör yardımcısı
+    - idari birim
+    - kadro
+  COURSE:
+    - ders
+    - syllabus
+    - içerik
+    - curriculum
+    - prerequisite
+    - ders içerikleri
+    - ders programı
+    - kredi
+    - seminer
+    - tez
+    - dönem projesi
+    - ders yükü
+    - zorunlu ders
+    - seçmeli ders
+    - tez önerisi
+    - kredi şartı
+  POLICY:
+    - yönetmelik
+    - kural
+    - ceza
+    - disiplin
+    - policy
+    - regulation
+    - kulüp
+    - etkinlik
+    - faaliyet
+    - izin
+    - mekan tahsis
+    - etkinlik
+    - etkinlik onayı
+    - ücretlendirme
+    - başvuru süreci
+    - iptal
+    - erteleme
+intentPriority:
+  - REGISTRATION
+  - STAFF_LOOKUP
+  - COURSE
+  - POLICY
+
+stopwords:
+  - nasıl
+  - nerede
+  - ben
+  - bir
+  - acaba
+  - için
+  - ile
+  - ya
+  - ki
+  - de
+  - da
+
+params:
+  maxQueryTerms: 5
+  enableSuffixTrim: true
+
+  suffixes:
+    - ler
+    - lar
+    - ları
+    - leri
+    - ing
+    - ed
+    - ım
+    - im
+    - um
+    - üm
+
+  intentBoosters:
+    REGISTRATION:
+      - ALES
+      - GANO
+      - yabancı dil puanı
+      - mezuniyet notu
+      - başvuru koşulları
+      - başvuru süresi
+      - kesin kayıt
+
+    STAFF_LOOKUP:
+        - iletişim
+        - telefon
+        - e-posta
+        - kimdir
+        - birimdeki hocalar
+        - görevli kim
+
+    COURSE:
+      - kaç kredi
+      - kaç ders
+      - ders sayısı
+      - kayıtlı ders
+      - ders seçimi
+      - ders tekrar
+      - akademik takvim
+
+    POLICY:
+        - MADDE
+        - Senato
+        - Rektörlük
+        - SKS
+        - Kültür Şube
+        - Koruma ve Güvenlik
+        - iş sağlığı ve güvenliği
+        - tütün
+        - alkol
+        - propaganda

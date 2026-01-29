@@ -1,0 +1,58 @@
+# RAG v2 config (Embedding Retrieval + Rerank + LLM Answer)
+
+# One-time ingestion inputs
+# Provide either docPaths (preferred) or docPath (backward compatibility)
+docPaths:
+  - "docs/1.txt"
+  - "docs/2.txt"
+  - "docs/3.txt"
+  - "docs/4.txt"
+  - "docs/5.txt"
+  - "docs/6.txt"
+  - "docs/7.txt"
+  - "docs/8.txt"
+  - "docs/9.txt"
+  - "docs/10.txt"
+
+# Artifacts (persisted index)
+artifactDir: "artifacts"
+vectorIndexFile: "vector_index.json"
+chunksFile: "chunks.jsonl"
+
+# Chunking
+chunkSize: 650
+chunkOverlap: 150
+
+# Enrichment: llm | heuristic | noop
+enrichmentStrategy: "llm"
+params:
+  # ---- Secrets ----
+  # You can provide the Gemini API key here (recommended for local-only usage).
+  # IMPORTANT: Do NOT commit real keys to git. Keep config.yaml in .gitignore.
+  geminiApiKey: ""  # e.g. "AIza..." (leave empty to fall back to env GEMINI_API_KEY)
+
+  # Enrichment controls
+  keywordTopN: 10
+  summarySentences: 2
+  enrichTemperature: 0.3
+  enrichMaxTokens: 256
+
+  # LLM provider for enrichment + answering (+ optional LLM rerank)
+  llmProvider: "gemini"      # gemini | openai | groq | stub
+  geminiModel: "gemini-2.5-flash-lite"
+  # If geminiApiKey is empty, the runtime will fall back to: export GEMINI_API_KEY=...
+
+  # Embeddings
+  embeddingProvider: "gemini"  # gemini | openai | stub
+  embeddingModel: "gemini-embedding-001"
+  # If geminiApiKey is empty, the runtime will fall back to: export GEMINI_API_KEY=...
+
+  # Retrieval
+  topK: 20
+
+  # Rerank
+  rerankingStrategy: "llm"    # llm | simple | noop
+  rerankTopK: 10               # rerank only among top-N retrieved
+
+  # Answering
+  answerTopKContext: 5        # send only the best chunk to the LLM (as you requested)
